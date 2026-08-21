@@ -5,23 +5,16 @@ function Universal() {
 
   const navigate = useNavigate();
 
+  const BACKEND_URL = "https://infogrid-backend.onrender.com";
+
   const [showForm, setShowForm] = useState(false);
-
   const [title, setTitle] = useState("");
-
   const [description, setDescription] = useState("");
-
   const [file, setFile] = useState(null);
-
   const [posts, setPosts] = useState([]);
-
   const [selectionMode, setSelectionMode] = useState(false);
-
   const [selectedPosts, setSelectedPosts] = useState([]);
-
-  /* Image Popup */
   const [selectedImage, setSelectedImage] = useState(null);
-
   const [zoom, setZoom] = useState(1);
 
 
@@ -39,47 +32,27 @@ function Universal() {
 
     }
 
-
     try {
 
       const formData = new FormData();
 
-      formData.append(
-        "title",
-        title
-      );
-
-      formData.append(
-        "description",
-        description
-      );
-
-      formData.append(
-        "department",
-        "universal"
-      );
-
-
-      /* Add file only if selected */
+      formData.append("title", title);
+      formData.append("description", description);
+      formData.append("department", "universal");
 
       if (file) {
 
-        formData.append(
-          "image",
-          file
-        );
+        formData.append("image", file);
 
       }
 
-
       const postRes = await fetch(
-        "http://localhost:5000/announcement",
+        `${BACKEND_URL}/announcement`,
         {
           method: "POST",
           body: formData
         }
       );
-
 
       if (!postRes.ok) {
 
@@ -89,11 +62,8 @@ function Universal() {
 
       }
 
-
-      /* Refresh posts */
-
       const fetchRes = await fetch(
-        "http://localhost:5000/announcement/universal"
+        `${BACKEND_URL}/announcement/universal`
       );
 
       const data =
@@ -101,15 +71,9 @@ function Universal() {
 
       setPosts(data);
 
-
-      /* Reset */
-
       setTitle("");
-
       setDescription("");
-
       setFile(null);
-
       setShowForm(false);
 
     }
@@ -176,7 +140,7 @@ function Universal() {
         ) {
 
           await fetch(
-            `http://localhost:5000/announcement/delete/${id}`,
+            `${BACKEND_URL}/announcement/delete/${id}`,
             {
               method: "DELETE"
             }
@@ -184,10 +148,9 @@ function Universal() {
 
         }
 
-
         const res =
           await fetch(
-            "http://localhost:5000/announcement/universal"
+            `${BACKEND_URL}/announcement/universal`
           );
 
         const data =
@@ -225,7 +188,7 @@ function Universal() {
 
           const res =
             await fetch(
-              "http://localhost:5000/announcement/universal"
+              `${BACKEND_URL}/announcement/universal`
             );
 
           const data =
@@ -246,7 +209,6 @@ function Universal() {
 
       };
 
-
     fetchPosts();
 
   }, []);
@@ -257,9 +219,7 @@ function Universal() {
     <div className="min-h-screen bg-gray-100 p-6">
 
 
-      {/* ============================
-          TOP BUTTONS
-      ============================ */}
+      {/* TOP BUTTONS */}
 
       <div className="flex justify-between items-center mb-6">
 
@@ -315,9 +275,7 @@ function Universal() {
       </div>
 
 
-      {/* ============================
-          FORM
-      ============================ */}
+      {/* FORM */}
 
       {showForm && (
 
@@ -327,8 +285,6 @@ function Universal() {
             New Announcement From Universal
           </h2>
 
-
-          {/* TITLE */}
 
           <input
             type="text"
@@ -340,8 +296,6 @@ function Universal() {
             }
           />
 
-
-          {/* DESCRIPTION */}
 
           <textarea
             placeholder="Description"
@@ -356,14 +310,10 @@ function Universal() {
           />
 
 
-          {/* FILE */}
-
           <div className="mb-3">
 
             <label className="block font-semibold mb-1">
-
               Upload Image / PDF
-
             </label>
 
 
@@ -379,8 +329,6 @@ function Universal() {
 
           </div>
 
-
-          {/* POST BUTTON */}
 
           <div className="flex justify-end">
 
@@ -398,21 +346,15 @@ function Universal() {
       )}
 
 
-      {/* ============================
-          POSTS
-      ============================ */}
+      {/* POSTS */}
 
       <div className="max-w-2xl mx-auto mt-8 space-y-6">
 
-
         {posts.map((post) => {
-
-
-          /* Build complete file URL */
 
           const fileUrl =
             post.image
-              ? `http://localhost:5000${post.image}`
+              ? `${BACKEND_URL}${post.image}`
               : "";
 
 
@@ -423,8 +365,6 @@ function Universal() {
               className="bg-white p-5 rounded-xl shadow-md"
             >
 
-
-              {/* CHECKBOX */}
 
               {selectionMode && (
 
@@ -442,16 +382,12 @@ function Universal() {
               )}
 
 
-              {/* TITLE */}
-
               <h3 className="text-lg font-bold mb-2">
 
                 {post.title}
 
               </h3>
 
-
-              {/* DESCRIPTION */}
 
               <p className="mb-3">
 
@@ -460,9 +396,7 @@ function Universal() {
               </p>
 
 
-              {/* ============================
-                  IMAGE
-              ============================ */}
+              {/* IMAGE */}
 
               {post.image &&
                 post.fileType?.startsWith(
@@ -521,9 +455,7 @@ function Universal() {
                 )}
 
 
-              {/* ============================
-                  PDF
-              ============================ */}
+              {/* PDF */}
 
               {post.image &&
                 post.fileType ===
@@ -581,9 +513,7 @@ function Universal() {
       </div>
 
 
-      {/* ============================
-          IMAGE POPUP
-      ============================ */}
+      {/* IMAGE POPUP */}
 
       {selectedImage && (
 

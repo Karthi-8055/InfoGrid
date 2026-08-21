@@ -5,6 +5,8 @@ function CSE() {
 
   const navigate = useNavigate();
 
+  const BACKEND_URL = "https://infogrid-backend.onrender.com";
+
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -44,7 +46,7 @@ function CSE() {
 
 
       const postRes = await fetch(
-        "http://localhost:5000/announcement",
+        `${BACKEND_URL}/announcement`,
         {
           method: "POST",
           body: formData
@@ -60,7 +62,7 @@ function CSE() {
 
 
       const fetchRes = await fetch(
-        "http://localhost:5000/announcement/cse"
+        `${BACKEND_URL}/announcement/cse`
       );
 
 
@@ -139,7 +141,7 @@ function CSE() {
         ) {
 
           await fetch(
-            `http://localhost:5000/announcement/delete/${id}`,
+            `${BACKEND_URL}/announcement/delete/${id}`,
             {
               method: "DELETE"
             }
@@ -150,7 +152,7 @@ function CSE() {
 
         const res =
           await fetch(
-            "http://localhost:5000/announcement/cse"
+            `${BACKEND_URL}/announcement/cse`
           );
 
 
@@ -188,7 +190,7 @@ function CSE() {
 
           const res =
             await fetch(
-              "http://localhost:5000/announcement/cse"
+              `${BACKEND_URL}/announcement/cse`
             );
 
           const data =
@@ -350,7 +352,7 @@ function CSE() {
 
           const fileUrl =
             post.image
-              ? `http://localhost:5000${post.image}`
+              ? `${BACKEND_URL}${post.image}`
               : "";
 
 

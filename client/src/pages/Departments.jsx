@@ -6,6 +6,8 @@ function Departments() {
 
   const navigate = useNavigate();
 
+  const BACKEND_URL = "https://infogrid-backend.onrender.com";
+
   const departments = [
     { name: "Universal", path: "/universal", color: "bg-green-100 border-green-300" },
     { name: "CSE", path: "/cse", color: "bg-pink-100 border-pink-300" },
@@ -24,7 +26,7 @@ function Departments() {
     }
 
     // Verify token with backend
-    axios.get("http://localhost:5000/auth/profile", {
+    axios.get(`${BACKEND_URL}/auth/profile`, {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -33,7 +35,7 @@ function Departments() {
       console.log("User Verified:", res.data);
     })
     .catch(err => {
-      console.log("Invalid Token",err);
+      console.log("Invalid Token", err);
       localStorage.removeItem("token");
       navigate("/login");
     });

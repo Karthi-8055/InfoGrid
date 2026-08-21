@@ -5,6 +5,8 @@ function Mech() {
 
   const navigate = useNavigate();
 
+  const BACKEND_URL = "https://infogrid-backend.onrender.com";
+
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -62,7 +64,7 @@ function Mech() {
 
       const postRes =
         await fetch(
-          "http://localhost:5000/announcement",
+          `${BACKEND_URL}/announcement`,
           {
             method: "POST",
             body: formData
@@ -81,7 +83,7 @@ function Mech() {
 
       const fetchRes =
         await fetch(
-          "http://localhost:5000/announcement/mech"
+          `${BACKEND_URL}/announcement/mech`
         );
 
 
@@ -162,7 +164,7 @@ function Mech() {
         ) {
 
           await fetch(
-            `http://localhost:5000/announcement/delete/${id}`,
+            `${BACKEND_URL}/announcement/delete/${id}`,
             {
               method: "DELETE"
             }
@@ -173,7 +175,7 @@ function Mech() {
 
         const res =
           await fetch(
-            "http://localhost:5000/announcement/mech"
+            `${BACKEND_URL}/announcement/mech`
           );
 
 
@@ -213,7 +215,7 @@ function Mech() {
 
           const res =
             await fetch(
-              "http://localhost:5000/announcement/mech"
+              `${BACKEND_URL}/announcement/mech`
             );
 
 
@@ -381,7 +383,7 @@ function Mech() {
 
           const fileUrl =
             post.image
-              ? `http://localhost:5000${post.image}`
+              ? `${BACKEND_URL}${post.image}`
               : "";
 
 

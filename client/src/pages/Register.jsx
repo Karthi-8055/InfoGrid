@@ -10,9 +10,11 @@ function Register() {
 
   const navigate = useNavigate();
 
+  const BACKEND_URL = "https://infogrid-backend.onrender.com";
+
   const handleRegister = async () => {
     try {
-      await axios.post("http://localhost:5000/auth/register", {
+      await axios.post(`${BACKEND_URL}/auth/register`, {
         name,
         email,
         password

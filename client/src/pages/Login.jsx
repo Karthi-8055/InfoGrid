@@ -9,27 +9,30 @@ function Login() {
 
   const navigate = useNavigate();
 
+  const BACKEND_URL = "https://infogrid-backend.onrender.com";
+
   const handleLogin = async () => {
 
     console.log("Login button clicked");
 
     try {
-      const res = await axios.post("http://localhost:5000/auth/login", {
-        email,
-        password
-      });
+      const res = await axios.post(
+        `${BACKEND_URL}/auth/login`,
+        {
+          email,
+          password
+        }
+      );
 
       console.log(res.data);
 
       localStorage.setItem("token", res.data.token);
 
       navigate("/departments");
-      
-      
 
     } catch (error) {
-        console.log(error);
-        alert("Login Failed");
+      console.log(error);
+      alert("Login Failed");
     }
   };
 
@@ -38,7 +41,9 @@ function Login() {
 
       <div className="bg-white p-10 rounded-2xl shadow-xl w-96">
 
-        <h2 className="text-2xl font-bold mb-6 text-center">Login</h2>
+        <h2 className="text-2xl font-bold mb-6 text-center">
+          Login
+        </h2>
 
         <input
           type="email"

@@ -15,6 +15,8 @@ function AIML() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [zoom, setZoom] = useState(1);
 
+  const BACKEND_URL = "https://infogrid-backend.onrender.com";
+
   /* ============================
      POST
   ============================ */
@@ -39,7 +41,7 @@ function AIML() {
       }
 
       const postRes = await fetch(
-        "http://localhost:5000/announcement",
+        `${BACKEND_URL}/announcement`,
         {
           method: "POST",
           body: formData
@@ -51,7 +53,7 @@ function AIML() {
       }
 
       const fetchRes = await fetch(
-        "http://localhost:5000/announcement/aiml"
+        `${BACKEND_URL}/announcement/aiml`
       );
 
       const data = await fetchRes.json();
@@ -107,7 +109,7 @@ function AIML() {
       for (let id of selectedPosts) {
 
         await fetch(
-          `http://localhost:5000/announcement/delete/${id}`,
+          `${BACKEND_URL}/announcement/delete/${id}`,
           {
             method: "DELETE"
           }
@@ -116,7 +118,7 @@ function AIML() {
       }
 
       const res = await fetch(
-        "http://localhost:5000/announcement/aiml"
+        `${BACKEND_URL}/announcement/aiml`
       );
 
       const data = await res.json();
@@ -147,7 +149,7 @@ function AIML() {
       try {
 
         const res = await fetch(
-          "http://localhost:5000/announcement/aiml"
+          `${BACKEND_URL}/announcement/aiml`
         );
 
         const data = await res.json();
@@ -288,7 +290,7 @@ function AIML() {
         {posts.map((post) => {
 
           const fileUrl = post.image
-            ? `http://localhost:5000${post.image}`
+            ? `${BACKEND_URL}${post.image}`
             : "";
 
           return (
